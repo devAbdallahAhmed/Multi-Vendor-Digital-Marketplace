@@ -113,7 +113,7 @@ The platform's core functionalities are exposed via a highly structured and secu
 * **Backend Engine:** PHP 8.x, Laravel 11.x
 * **Frontend:** Laravel Blade, Bootstrap 5, AJAX/jQuery
 * **Database Engine:** MySQL (Leveraging Advanced Joins, Polymorphic Relations, Soft Deletes, Indexing)
-* **Performance Optimization:** Redis (Caching), Laravel Queues & Jobs (Background Processing for Mailing & Image tasks)
+* **Performance Optimization:** Laravel Queues & Jobs (Background Processing for Mailing & Image tasks); Redis caching and localization are currently being added (in progress)
 * **Security Measures:** CSRF Protection, XSS Prevention, Strict Input Validation (Form Requests), Gates & Policies for Authorization, API Rate Limiting.
 
 ---
