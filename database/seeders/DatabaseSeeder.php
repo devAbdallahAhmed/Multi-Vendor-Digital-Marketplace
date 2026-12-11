@@ -22,7 +22,6 @@ class DatabaseSeeder extends Seeder
         //     'email' => 'test@example.com',
         // ]);
 
-        \App\Models\Item::factory(10)->create();
         $this->call([
             // RoleSeeder::class,
             // AdminSeeder::class,

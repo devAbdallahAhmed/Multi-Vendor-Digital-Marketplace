@@ -15,11 +15,11 @@
                         class="product-img">
                 @elseif ($item->preview_type === 'video')
                     <video class="player" playsinline loop muted>
-                        <source data-src="{{ asset($item->preview_video ?? $item->main_file) }}" type="video/mp4" />
+                        <source data-src="{{ asset($item->preview_video ?? 'defaults/video.webp') }}" type="video/mp4" />
                     </video>
                 @elseif ($item->preview_type === 'audio')
                     <audio class="audio-player" controls>
-                        <source data-src="{{ asset($item->preview_audio ?? $item->main_file) }}" type="audio/mp3" />
+                        <source data-src="{{ asset($item->preview_audio ?? 'defaults/audio.webp') }}" type="audio/mp3" />
                     </audio>
                 @endif
             </a>

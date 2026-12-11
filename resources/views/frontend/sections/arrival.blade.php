@@ -97,10 +97,13 @@
                                         </div>
 
                                         <div class="product_item_footer">
+                                            @if(auth()->user())
                                             <a class="product_cart add-cart" data-id="{{ $item->id }}"
+
                                                 href="javascript:void(0);">
                                                 <i class="ti ti-shopping-cart-plus"></i> {{ __('Add To Cart') }}
                                             </a>
+                                            @endif
                                         </div>
                                     </div>
                                 </div>

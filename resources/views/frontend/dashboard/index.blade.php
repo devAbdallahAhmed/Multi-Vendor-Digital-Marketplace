@@ -53,7 +53,7 @@
                         Here’s your activity summary for today.
                     </p>
                 </div>
-                @can('is_author')
+                @if(auth()->user()->user_type == 'author')
                     <button type="button" class="btn btn-primary d-flex align-items-center gap-2 shadow-sm"
                         data-bs-toggle="modal" data-bs-target="#selectCategoryModal" style="border-radius: 8px;">
                         <i class="ti ti-plus"></i> Add New Item
@@ -63,73 +63,135 @@
                         style="border-radius: 8px;">
                         <i class="ti ti-shopping-bag"></i> Browse Marketplace
                     </a>
-                @endcan
+                @endif
             </div>
         </div>
 
         <div class="row g-3">
-            <div class="col-xl-4 col-sm-6">
-                <div class="card border-0 shadow-sm rounded-4 stat-card">
-                    <div class="card-body p-4">
-                        <div class="d-flex align-items-center justify-content-between">
-                            <div>
-                                <div class="text-muted small mb-1">
-                                    Total Purchases
+            @if(auth()->user()->user_type == 'author')
+                <div class="col-xl-4 col-sm-6">
+                    <div class="card border-0 shadow-sm rounded-4 stat-card">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <div class="text-muted small mb-1">
+                                        Total Earnings
+                                    </div>
+                                    <h4 class="fw-bold mb-0 text-success">
+                                        {{ config('settings.site_currency_icon') }}{{ number_format($totalEarnings ?? 0, 2) }}
+                                    </h4>
                                 </div>
-                                <h4 class="fw-bold mb-0">
-                                    {{ $purchaseCount ?? 0 }}
-                                </h4>
-                            </div>
-                            <div class="icon-box bg-primary-subtle text-primary">
-                                <i class="ti ti-shopping-cart"></i>
+                                <div class="icon-box bg-success-subtle text-success">
+                                    <i class="ti ti-cash"></i>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="col-xl-4 col-sm-6">
-                <div class="card border-0 shadow-sm rounded-4 stat-card">
-                    <div class="card-body p-4">
-                        <div class="d-flex align-items-center justify-content-between">
-                            <div>
-                                <div class="text-muted small mb-1">
-                                    Total Reviews
+                <div class="col-xl-4 col-sm-6">
+                    <div class="card border-0 shadow-sm rounded-4 stat-card">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <div class="text-muted small mb-1">
+                                        Total Sales
+                                    </div>
+                                    <h4 class="fw-bold mb-0">
+                                        {{ $salesCount ?? 0 }}
+                                    </h4>
                                 </div>
-                                <h4 class="fw-bold mb-0">
-                                    {{ $reviewCount ?? 0 }}
-                                </h4>
-                            </div>
-                            <div class="icon-box bg-warning-subtle text-warning">
-                                <i class="ti ti-star"></i>
+                                <div class="icon-box bg-primary-subtle text-primary">
+                                    <i class="ti ti-trending-up"></i>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="col-xl-4 col-sm-6">
-                <div class="card border-0 shadow-sm rounded-4 stat-card">
-                    <div class="card-body p-4">
-                        <div class="d-flex align-items-center justify-content-between">
-                            <div>
-                                <div class="text-muted small mb-1">
-                                    Total Spend
+                <div class="col-xl-4 col-sm-6">
+                    <div class="card border-0 shadow-sm rounded-4 stat-card">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <div class="text-muted small mb-1">
+                                        Total Items
+                                    </div>
+                                    <h4 class="fw-bold mb-0">
+                                        {{ $itemsCount ?? \App\Models\Item::where('author_id', auth()->id())->count() }}
+                                    </h4>
                                 </div>
-                                <h4 class="fw-bold mb-0 text-success">
-                                    {{ config('settings.site_currency_icon') }}{{ number_format($totalSpend ?? 0, 2) }}
-                                </h4>
-                            </div>
-                            <div class="icon-box bg-success-subtle text-success">
-                                <i class="ti ti-cash"></i>
+                                <div class="icon-box bg-warning-subtle text-warning">
+                                    <i class="ti ti-box"></i>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            @else
+                <div class="col-xl-4 col-sm-6">
+                    <div class="card border-0 shadow-sm rounded-4 stat-card">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <div class="text-muted small mb-1">
+                                        Total Purchases
+                                    </div>
+                                    <h4 class="fw-bold mb-0">
+                                        {{ $purchaseCount ?? 0 }}
+                                    </h4>
+                                </div>
+                                <div class="icon-box bg-primary-subtle text-primary">
+                                    <i class="ti ti-shopping-cart"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-4 col-sm-6">
+                    <div class="card border-0 shadow-sm rounded-4 stat-card">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <div class="text-muted small mb-1">
+                                        Total Reviews
+                                    </div>
+                                    <h4 class="fw-bold mb-0">
+                                        {{ $reviewCount ?? 0 }}
+                                    </h4>
+                                </div>
+                                <div class="icon-box bg-warning-subtle text-warning">
+                                    <i class="ti ti-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-4 col-sm-6">
+                    <div class="card border-0 shadow-sm rounded-4 stat-card">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <div class="text-muted small mb-1">
+                                        Total Spend
+                                    </div>
+                                    <h4 class="fw-bold mb-0 text-success">
+                                        {{ config('settings.site_currency_icon') }}{{ number_format($totalSpend ?? 0, 2) }}
+                                    </h4>
+                                </div>
+                                <div class="icon-box bg-success-subtle text-success">
+                                    <i class="ti ti-cash"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endif
         </div>
 
-        @can('is_author')
+        @if(auth()->user()->user_type == 'author')
             <div class="row g-4 mt-2">
                 <div class="col-lg-8">
                     <div class="card border-0 shadow-sm rounded-3 h-100">
@@ -369,6 +431,6 @@
                     </div>
                 </div>
             </div>
-        @endcan
+        @endif
     </div>
 @endsection

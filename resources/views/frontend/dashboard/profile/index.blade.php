@@ -49,7 +49,7 @@
                                         <i class="ti ti-currency-dollar font-20"></i>
                                         <span class="fw-500">{{ __('Balance') }}</span>
                                     </span>
-                                    <span class="profile-info-list__info text-success fw-bold">{{ __('$0.00 USD') }}</span>
+                                    <span class="profile-info-list__info text-success fw-bold">{{$user->balance}}</span>
                                 </li>
                                 <li class="profile-info-list__item d-flex justify-content-between align-items-center">
                                     <span class="profile-info-list__content d-flex align-items-center gap-2 text-muted">
