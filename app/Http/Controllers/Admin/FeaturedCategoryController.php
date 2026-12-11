@@ -31,11 +31,10 @@ class FeaturedCategoryController extends Controller
             'categories' => 'required|array'
         ]);
 
-        FeaturedCategory::updateOrCreate([
-            'id' => 1,
-            'category_ids' => $request->categories
-
-        ]);
+     FeaturedCategory::updateOrCreate(
+    ['id' => $id],
+    ['category_ids' => $request->categories] 
+);
 
         NotificationService::updated();
         return redirect()->back();

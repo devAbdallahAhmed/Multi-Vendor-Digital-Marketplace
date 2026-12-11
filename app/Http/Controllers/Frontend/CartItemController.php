@@ -7,7 +7,7 @@ use App\Services\CartService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-
+use App\Services\NotificationService;
 class CartItemController extends Controller
 {
     protected $cartService;
@@ -33,21 +33,29 @@ class CartItemController extends Controller
 
     public function store(int $id, Request $request): JsonResponse
     {
-        $user = auth()->id();
-        $result = $this->cartService->addToCart($id, $user);
+        $userId = auth()->id();
+
+        if (!$userId) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Please login first.'
+            ], 401);
+        }
+
+        $result = $this->cartService->addToCart($id, $userId);
 
         if (!$result['success']) {
             return response()->json([
-                'status' => $result['status'],
-                'message' => $result['message']
-            ], $result['code']);
+                'status' => $result['status'] ?? 'error',
+                'message' => $result['message'] ?? 'Could not add to cart.'
+            ], $result['code'] ?? 400);
         }
 
         return response()->json([
             'success' => true,
             'message' => $result['message'],
             'cart_count' => $result['cart_count']
-        ], $result['code']);
+        ], $result['code'] ?? 200);
     }
 
     public function destroy(int $id): JsonResponse
