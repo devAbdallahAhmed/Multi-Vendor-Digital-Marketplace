@@ -87,42 +87,54 @@ Route::prefix('v1/admin')->group(function () {
     Route::post('/login', [AdminLoginController::class, 'login']);
 
     // Protected Admin System Routes
-    Route::middleware('auth:sanctum')->group(function () {
+    // Admin tokens only: the admin-api guard resolves tokens issued to the
+    // Admin model, so a regular user token is rejected here. Each section
+    // additionally requires the same Spatie permission as the web admin
+    // (routes/admin.php); permission names match RoleSeeder.
+    Route::middleware('auth:admin-api')->group(function () {
 
         // Admin Profile
         Route::get('/profile', [ProfileController::class, 'index']);
         Route::put('/profile/update', [ProfileController::class, 'update']);
 
         // Internal Role Management
-        Route::get('role/user', [RoleUserController::class, 'index']);
-        Route::post('role/user/store', [RoleUserController::class, 'store']);
-        Route::put('role/user/update/{role_user}', [RoleUserController::class, 'update']);
-        Route::delete('role/user/delete/{role_user}', [RoleUserController::class, 'destroy']);
+        Route::middleware('permission:access management')->group(function () {
+            Route::get('role/user', [RoleUserController::class, 'index']);
+            Route::post('role/user/store', [RoleUserController::class, 'store']);
+            Route::put('role/user/update/{role_user}', [RoleUserController::class, 'update']);
+            Route::delete('role/user/delete/{role_user}', [RoleUserController::class, 'destroy']);
+        });
 
         // KYC Review Workflow (Admin View)
-        Route::get('kyc-requests', [KycCheckController::class, 'index']);
-        Route::get('kyc-requests/{kyc}', [KycCheckController::class, 'show']);
-        Route::put('kyc-requests/{kyc}/update-status', [KycCheckController::class, 'updateStatus']);
-        Route::get('kyc-requests/{kyc}/download/{index}', [KycCheckController::class, 'downloadDocument']);
-        Route::delete('kyc-requests/{kyc}', [KycCheckController::class, 'destroy']);
+        Route::middleware('permission:manage KYC')->group(function () {
+            Route::get('kyc-requests', [KycCheckController::class, 'index']);
+            Route::get('kyc-requests/{kyc}', [KycCheckController::class, 'show']);
+            Route::put('kyc-requests/{kyc}/update-status', [KycCheckController::class, 'updateStatus']);
+            Route::get('kyc-requests/{kyc}/download/{index}', [KycCheckController::class, 'downloadDocument']);
+            Route::delete('kyc-requests/{kyc}', [KycCheckController::class, 'destroy']);
+        });
 
         // Global System Metadata (Categories Control)
-        Route::apiResource('categories', CategoryApiController::class);
-        Route::apiResource('sub/categories', SubCategoryController::class);
+        Route::middleware('permission:manage categories')->group(function () {
+            Route::apiResource('categories', CategoryApiController::class);
+            Route::apiResource('sub/categories', SubCategoryController::class);
+        });
 
         // Item Reviews
-        Route::get('items/reviews', [ItemReviewController::class, 'pendingIndex']);
-        Route::get('items/reviews/{id}/show', [ItemReviewController::class, 'pendingShow']);
-        Route::put('items/reviews/{id}/update-status', [ItemReviewController::class, 'updateStatus']);
-        Route::get('items/approved', [ItemReviewController::class, 'approveIndex']);
-        Route::get('items/soft-rejected', [ItemReviewController::class, 'softRejectedIndex']);
-        Route::get('items/hard-rejected', [ItemReviewController::class, 'hardRejectedIndex']);
-        Route::get('items/resubmitted', [ItemReviewController::class, 'resubmittedIndex']);
-
-
+        Route::middleware('permission:review products')->group(function () {
+            Route::get('items/reviews', [ItemReviewController::class, 'pendingIndex']);
+            Route::get('items/reviews/{id}/show', [ItemReviewController::class, 'pendingShow']);
+            Route::put('items/reviews/{id}/update-status', [ItemReviewController::class, 'updateStatus']);
+            Route::get('items/approved', [ItemReviewController::class, 'approveIndex']);
+            Route::get('items/soft-rejected', [ItemReviewController::class, 'softRejectedIndex']);
+            Route::get('items/hard-rejected', [ItemReviewController::class, 'hardRejectedIndex']);
+            Route::get('items/resubmitted', [ItemReviewController::class, 'resubmittedIndex']);
+        });
 
         // Payment Gateway
-        Route::put('/stripe-setting', [ApiPaymentSettingController::class, 'updateStripeSetting'])->name('stripe.setting');
-        Route::put('/paypal-setting', [ApiPaymentSettingController::class, 'updatePaypalSetting'])->name('paypal.setting');
+        Route::middleware('permission:payment setting')->group(function () {
+            Route::put('/stripe-setting', [ApiPaymentSettingController::class, 'updateStripeSetting'])->name('stripe.setting');
+            Route::put('/paypal-setting', [ApiPaymentSettingController::class, 'updatePaypalSetting'])->name('paypal.setting');
+        });
     });
 });
