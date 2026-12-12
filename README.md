@@ -5,7 +5,7 @@
   <img src="https://img.shields.io/badge/PHP-8.x-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP" />
   <img src="https://img.shields.io/badge/MySQL-Advanced-00000F?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" />
   <img src="https://img.shields.io/badge/Stripe-Payment-626CD9?style=for-the-badge&logo=Stripe&logoColor=white" alt="Stripe" />
-  <a href="https://documenter.getpostman.com/view/36684922/2sBYAuRWMz"><img src="https://img.shields.io/badge/Postman-API_Docs-FF6C37?style=for-the-badge&logo=postman&logoColor=white" alt="Postman API Docs" /></a>
+  <a href="https://devabdallahahmed.github.io/abdallah-portfolio/api-docs/"><img src="https://img.shields.io/badge/Swagger-API_Docs-85EA2D?style=for-the-badge&logo=swagger&logoColor=black" alt="Swagger API Docs" /></a>
 </p>
 
 <p align="center">
@@ -32,7 +32,7 @@
   </tr>
   <tr>
     <td align="center"><b>📂 Category Management</b><br><img src="public/docs/all-category.png" alt="Categories" width="400"/></td>
-    <td align="center"><b>🔌 API Documentation</b><br><img src="public/docs/postman-doc.png" alt="Postman Docs" width="400"/></td>
+    <td align="center"><b>🔌 API Documentation (Swagger)</b></td>
   </tr>
 </table>
 
@@ -80,9 +80,9 @@ devabdallahahmed-multi-vendor-digital-marketplace/
 
 ## 🔌 RESTful API Documentation
 
-The platform's core functionalities are exposed via a RESTful API (54 endpoints), documented in both Postman and Swagger/OpenAPI.
+The platform's core functionalities are exposed via a RESTful API (54 endpoints), documented with Swagger/OpenAPI.
 
-👉 **[Postman API Documentation](https://documenter.getpostman.com/view/36684922/2sBYAuRWMz)**
+👉 **[Swagger API Documentation (live)](https://devabdallahahmed.github.io/abdallah-portfolio/api-docs/)**
 
 👉 **Swagger UI (OpenAPI 3.0):** run the app with `php artisan serve`, then open [http://localhost:8000/api-docs/](http://localhost:8000/api-docs/) — the spec lives at [`public/api-docs/openapi.json`](public/api-docs/openapi.json) and the UI at [`public/api-docs/index.html`](public/api-docs/index.html). Use the **Authorize** button to paste a user token (from `/api/v1/front/login`) or an admin token (from `/api/v1/admin/login`) before trying requests.
 
