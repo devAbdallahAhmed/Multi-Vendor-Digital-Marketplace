@@ -80,9 +80,11 @@ devabdallahahmed-multi-vendor-digital-marketplace/
 
 ## 🔌 RESTful API Documentation
 
-The platform's core functionalities are exposed via a highly structured and secure RESTful API, fully documented using Postman.
+The platform's core functionalities are exposed via a RESTful API (54 endpoints), documented in both Postman and Swagger/OpenAPI.
 
-👉 **[Explore the Complete API Documentation](https://documenter.getpostman.com/view/36684922/2sBYAuRWMz)**
+👉 **[Postman API Documentation](https://documenter.getpostman.com/view/36684922/2sBYAuRWMz)**
+
+👉 **Swagger UI (OpenAPI 3.0):** run the app with `php artisan serve`, then open [http://localhost:8000/api-docs/](http://localhost:8000/api-docs/) — the spec lives at [`public/api-docs/openapi.json`](public/api-docs/openapi.json) and the UI at [`public/api-docs/index.html`](public/api-docs/index.html). Use the **Authorize** button to paste a user token (from `/api/v1/front/login`) or an admin token (from `/api/v1/admin/login`) before trying requests.
 
 ---
 
